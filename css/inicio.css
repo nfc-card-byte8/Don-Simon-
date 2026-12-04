@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Página de inicio · Don Simón  —  MOBILE FIRST
+   El cliente toca la tarjeta NFC y llega aquí: foto, logo y dos botones grandes.
+   Colores: cálidos (dorado · naranja · rojo) sobre crema. Variables en :root.
+   ========================================================================== */
+
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/jost-latin-wght-normal.woff2) format("woff2")}
+
+:root{
+  --cream:#FFF9EE; --ink:#3B2417; --ink-soft:#7B5F4D;
+  --yellow:#FBDD8B; --yellow-2:#E9A62A;
+  --blue:#F8C9A4;   --blue-2:#E58A4B;  --blue-3:#B4491E;
+  --red:#F2B0A6;    --red-2:#C9473C;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --badge:clamp(116px,34vw,150px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--cream);overscroll-behavior-x:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--sans);font-size:17px;line-height:1.5;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../assets/paper.webp) center/cover;mix-blend-mode:multiply;opacity:.38;pointer-events:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+em{font-family:var(--serif);font-style:italic;font-weight:500}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--blue-3);outline-offset:3px;border-radius:12px}
+
+/* ------------------------------ estructura ------------------------------ */
+.home{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding-bottom:calc(18px + var(--safe-b))}
+
+/* foto de portada con borde inferior curvo */
+.cover{position:relative;flex:none;width:100%;height:clamp(150px,34dvh,420px);overflow:hidden;border-radius:0 0 50% 50% / 0 0 36px 36px;background:var(--yellow)}
+.cover__img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:coverIn 1.5s var(--ease) both}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,36,23,.30),transparent 40%,transparent 66%,rgba(59,36,23,.16));pointer-events:none}
+
+.home__body{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3dvh,26px);padding:0 22px}
+/* insignia con el logo, a caballo entre la foto y el fondo crema */
+.badge{position:relative;z-index:2;flex:none;width:var(--badge);height:var(--badge);margin-top:calc(var(--badge) * -.5);border-radius:27%;background:#fff;object-fit:cover;
+  box-shadow:0 0 0 5px var(--cream),0 22px 34px -16px rgba(59,36,23,.6);animation:badgeIn .9s .1s var(--ease) both}
+.welcome{margin:0;text-align:center;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,9vw,2.6rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.welcome em{display:block;color:var(--blue-3)}
+.actions{width:min(100%,440px);display:grid;gap:14px}
+.home__foot{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.home__foot p{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.25rem;color:var(--ink-soft)}
+
+/* Franja tricolor (dorado · naranja · rojo) */
+.flag{display:inline-flex;width:64px;height:5px;border-radius:99px;overflow:hidden;vertical-align:middle}
+.flag b{display:block;height:100%}
+.flag b:nth-child(1){flex:2;background:var(--yellow-2)}
+.flag b:nth-child(2){flex:1;background:var(--blue-2)}
+.flag b:nth-child(3){flex:1;background:var(--red-2)}
+
+/* ------------------------------ botones ------------------------------ */
+.act{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;min-height:84px;padding:14px 20px 14px 14px;border-radius:28px;text-decoration:none;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+.act[hidden]{display:none}
+.act:active{transform:scale(.975)}
+.act__ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.act__ico svg{width:26px;height:26px}
+.act__txt{min-width:0}
+.act strong{display:block;font-family:var(--serif);font-weight:600;font-size:1.85rem;line-height:1;letter-spacing:.005em}
+.act small{display:block;margin-top:5px;font-size:.84rem;letter-spacing:.02em;opacity:.85}
+.act__go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:transform .28s var(--ease)}
+.act__go svg{width:19px;height:19px}
+
+.act--menu{background:var(--ink);color:var(--cream);box-shadow:0 20px 36px -18px rgba(59,36,23,.7)}
+.act--menu .act__ico{background:var(--yellow);color:var(--ink)}
+.act--menu .act__go{background:rgba(255,249,238,.14)}
+
+.act--review{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--yellow-2),0 18px 32px -20px rgba(201,130,20,.9)}
+.act--review .act__ico{background:var(--cream)}
+.act--review .star{fill:var(--yellow-2);stroke:#B97A12;stroke-width:1.4}
+.act--review .act__go{background:rgba(59,36,23,.08)}
+/* brillo suave que cruza el botón de reseña de vez en cuando */
+.act--review::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:shine 6.5s 2.2s ease-in-out infinite;pointer-events:none}
+
+@media (hover:hover){
+  .act:hover{transform:translateY(-3px)}
+  .act:hover .act__go{transform:translateX(4px)}
+  .act--menu:hover{box-shadow:0 26px 40px -18px rgba(59,36,23,.75)}
+}
+
+/* pantallas estrechas: textos más compactos para que «Deja tu reseña» no se parta */
+@media (max-width:359px){
+  .act{gap:12px;min-height:76px;padding:12px 14px 12px 12px;border-radius:24px}
+  .act__ico{width:48px;height:48px}
+  .act strong{font-size:1.6rem}
+  .act small{font-size:.8rem}
+  .act__go{display:none}
+  .act{grid-template-columns:auto 1fr}
+}
+/* pantallas bajas: que todo quepa sin hacer scroll */
+@media (max-height:700px){
+  .cover{height:clamp(110px,27dvh,300px)}
+  .home__body{gap:12px}
+  .welcome{font-size:clamp(1.7rem,8vw,2.2rem)}
+  .actions{gap:10px}
+  .act{min-height:70px}
+  .act__ico{width:48px;height:48px}
+  .act strong{font-size:1.55rem}
+  .home__foot p{font-size:1.1rem}
+}
+
+/* ------------------------------ entrada ------------------------------ */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes badgeIn{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes coverIn{from{opacity:.4;transform:scale(1.1)}to{opacity:1;transform:none}}
+@keyframes shine{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.welcome,.act,.home__foot{animation-fill-mode:both}
+.welcome{animation:rise .8s .25s var(--ease) both}
+.act--menu{animation:rise .8s .38s var(--ease) both}
+.act--review{animation:rise .8s .5s var(--ease) both}
+.home__foot{animation:rise .8s .62s var(--ease) both}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ------------------------------ tablet / escritorio ------------------------------ */
+@media (min-width:720px){
+  :root{--badge:168px}
+  .cover{height:clamp(240px,44dvh,520px);border-radius:0 0 50% 50% / 0 0 56px 56px}
+  .home__body{gap:clamp(18px,3.4dvh,30px)}
+  .welcome{font-size:clamp(2.8rem,5vw,3.6rem)}
+  .actions{width:min(100%,760px);grid-template-columns:1fr 1fr;gap:18px}
+  .actions:has(.act[hidden]){grid-template-columns:minmax(0,420px);justify-content:center}
+}
+@media (min-width:720px) and (max-height:700px){
+  .cover{height:clamp(150px,34dvh,300px)}
+  :root{--badge:130px}
+}
+
+/* ------------------------------ selector de idioma ------------------------------ */
+.lang{position:absolute;top:calc(12px + var(--safe-t));right:12px;z-index:40;display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(59,36,23,.13);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.lang span{min-width:36px;height:32px;display:grid;place-items:center;border-radius:999px;font-size:.78rem;font-weight:500;letter-spacing:.08em;color:var(--ink-soft)}
+.lang span.on{background:var(--ink);color:var(--cream)}
