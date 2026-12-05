@@ -44,7 +44,7 @@
   }
   const img = (key, props = {}) => {
     const p = D.photos[key];
-    return h('img', { src: p.src, alt: props.alt ?? p.alt, width: p.w, height: p.h, loading: props.eager ? 'eager' : 'lazy', decoding: 'async', ...props.attrs });
+    return h('img', { src: p.src, alt: props.alt ?? p.alt, width: p.w, height: p.h, loading: props.eager ? 'eager' : 'lazy', decoding: 'async', ...(p.fill ? { class: 'is-fill' } : {}), ...props.attrs });
   };
   const svg = inner => { const s = h('span', { class: 'ico', 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 24 24" focusable="false">${inner}</svg>`; return s.firstChild; };
 
@@ -91,7 +91,7 @@
   const stageSize = (main, sub) => {
     if (sub) return [176, 134];
     const p = D.photos[main], a = p.w / p.h;
-    return a > 1.25 ? [158, 118] : a < .8 ? [92, 150] : [128, 128];
+    return a > 1.45 ? [222, 134] : a > 1.25 ? [158, 118] : a < .8 ? [92, 150] : [128, 128];
   };
 
   D.categories.forEach((c, n) => {
@@ -103,8 +103,9 @@
       const al = AL.items[it.name];
       if (al === null) label.append(h('small', { class: 'item__al item__al--ask', text: tr('Consulta los alérgenos al personal') }));
       else if (al && al.length) label.append(h('small', { class: 'item__al', text: tr('Contiene') + ': ' + al.map(alName).join(' · ') }));
-      const li = h('li', { class: 'item', 'data-reveal': true, style: `--d:${Math.min(i, 10) * 45}ms` },
-        label, h('span', { class: 'item__dots', 'aria-hidden': 'true' }), h('span', { class: 'item__price', text: fmt.format(it.price) }));
+      const thumb = it.photo ? h('span', { class: 'item__thumb', 'aria-hidden': 'true' }, img(it.photo, { alt: '' })) : null;
+      const li = h('li', { class: 'item' + (thumb ? ' item--thumb' : ''), 'data-reveal': true, style: `--d:${Math.min(i, 10) * 45}ms` },
+        thumb, label, h('span', { class: 'item__dots', 'aria-hidden': 'true' }), h('span', { class: 'item__price', text: fmt.format(it.price) }));
       li._label = label; li._al = al;
       items.append(li);
     });
@@ -118,7 +119,7 @@
 
     const n1 = c.items.length;
     const sec = h('section', { class: 'cat', id: 'cat-' + c.id, 'data-tab': c.tab, 'data-tone': tone, hidden: true, 'aria-labelledby': 'h-' + c.id },
-      h('div', { class: 'cat__in' + (sub ? ' is-duo' : ''), style: `--sw:${sw}px;--sh:${sh}px;--ar:${(sw / sh).toFixed(3)}` },
+      h('div', { class: 'cat__in' + (sub ? ' is-duo' : '') + (!sub && sw / sh > 1.4 ? ' is-wide' : ''), style: `--sw:${sw}px;--sh:${sh}px;--ar:${(sw / sh).toFixed(3)}` },
         h('header', { class: 'cat__head', 'data-reveal': true },
           h('span', { class: 'cat__num', 'aria-hidden': 'true', text: String(n + 1).padStart(2, '0') }),
           c.kicker ? h('p', { class: 'kicker', text: tr(c.kicker) }) : null,
@@ -148,7 +149,7 @@
   function renderPicks() {
     picksEl.replaceChildren(...tabCats().map((c, i) =>
       h('button', { class: 'pick', type: 'button', 'data-cat': c.id, 'data-tone': catIndex[c.id].tone },
-        h('span', { class: 'pick__disc' }, img(c.photos[0], { alt: '', eager: i < 4 })),
+        h('span', { class: 'pick__disc' }, img(c.thumb || c.photos[0], { alt: '', eager: i < 4 })),
         h('span', { class: 'pick__name', text: tr(c.title) }))));
     picksEl.scrollLeft = 0;
   }
@@ -157,7 +158,7 @@
       h('button', { class: 'chip chip--al' + (selected.size ? ' is-on' : ''), type: 'button' }, svg('<path d="M12 3.5l9 16H3l9-16z"/><path d="M12 10v4.5M12 17.2v.1"/>'), tr('Alérgenos') + (selected.size ? ' · ' + selected.size : '')),
       ...tabCats().map(c =>
         h('button', { class: 'chip', type: 'button', 'data-cat': c.id, 'data-tone': catIndex[c.id].tone },
-          h('span', { class: 'chip__ph' }, img(c.photos[0], { alt: '' })), tr(c.title))));
+          h('span', { class: 'chip__ph' }, img(c.thumb || c.photos[0], { alt: '' })), tr(c.title))));
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('.chip, .pick');
@@ -325,7 +326,7 @@
   D.gallery.forEach((g, i) => {
     const isPhoto = g.kind === 'photo';
     const im = isPhoto ? h('img', { src: g.src, alt: g.label || '', width: g.w, height: g.h, loading: 'lazy', decoding: 'async' }) : img(g.photo);
-    mosaic.append(h('figure', { class: 'tile' + (isPhoto ? ' tile--photo' : ''), 'data-tone': g.tone || TONES[i % 3], 'data-reveal': true, style: `--d:${(i % 4) * 90}ms` },
+    mosaic.append(h('figure', { class: 'tile' + (isPhoto || D.photos[g.photo]?.fill ? ' tile--photo' : ''), 'data-tone': g.tone || TONES[i % 3], 'data-reveal': true, style: `--d:${(i % 4) * 90}ms` },
       h('div', { class: 'tile__frame' }, im), g.label ? h('figcaption', { text: tr(g.label) }) : null));
   });
 

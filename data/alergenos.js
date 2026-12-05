@@ -16,7 +16,7 @@ window.ALERGENOS = {
     "Empanada de Queso al Horno (unidad)": ["gluten", "lacteos", "huevos"],
     "Empanada de Queso": ["gluten", "lacteos", "huevos"],
     "Humitas": ["lacteos"],
-    "Cuñape, Pan de Queso (unidad)": ["lacteos"],
+    "Cuñapé, Pan de Queso (unidad)": ["lacteos"],
     "Carimañola de Queso": ["lacteos"],
     "Combo 1": ["gluten", "huevos", "soja"],
     "Combo 2": ["gluten", "huevos", "soja"],

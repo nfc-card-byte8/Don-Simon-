@@ -22,13 +22,8 @@
   <div class="hero__inner">
     <p class="eyebrow"><span data-bind="restaurant.kind"></span><i class="flag" aria-hidden="true"><b></b><b></b><b></b></i></p>
     <div class="hero__stage">
-      <svg class="hero__arcs" viewBox="0 0 1000 500" aria-hidden="true" focusable="false">
-        <circle cx="500" cy="500" r="498" class="arc arc--y"/>
-        <circle cx="500" cy="500" r="388" class="arc arc--b"/>
-        <circle cx="500" cy="500" r="278" class="arc arc--r"/>
-        <circle cx="500" cy="500" r="176" class="arc arc--c"/>
-      </svg>
-      <img class="hero__logo" id="heroLogo" alt="" width="592" height="592" fetchpriority="high">
+      <span class="hero__sun" aria-hidden="true"></span>
+      <img class="hero__logo" id="heroLogo" alt="" width="900" height="900" fetchpriority="high">
     </div>
     <h1 class="hero__title"><span data-bind="restaurant.tagline"></span> <em data-bind="restaurant.tagline2"></em></h1>
     <p class="hero__intro" data-bind="restaurant.intro"></p>
@@ -60,7 +55,7 @@
 <section class="carta" id="menu" aria-label="La carta" data-ta="aria-label">
   <nav class="bar" id="bar" aria-label="Categorías" data-ta="aria-label">
     <div class="bar__top">
-      <a class="bar__logo" href="#inicio" aria-label="Volver arriba" data-ta="aria-label"><img id="barLogo" alt="" width="592" height="592"></a>
+      <a class="bar__logo" href="#inicio" aria-label="Volver arriba" data-ta="aria-label"><img id="barLogo" alt="" width="900" height="900"></a>
       <div class="tabs" id="tabs" role="group" aria-label="Secciones de la carta" data-ta="aria-label"></div>
       <button class="round bar__alergenos" id="barAl" type="button" aria-label="Alérgenos" data-ta="aria-label"><svg viewBox="0 0 24 24"><path d="M12 3.5l9 16H3l9-16z"/><path d="M12 10v4.5M12 17.2v.1"/></svg></button>
       <button class="round bar__search" id="barSearch" type="button" aria-label="Buscar en la carta" data-ta="aria-label"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
@@ -94,7 +89,7 @@
 <footer class="foot" id="foot">
   <div class="foot__flag" aria-hidden="true"><b></b><b></b><b></b></div>
   <div class="wrap foot__in">
-    <img id="footLogo" alt="" width="592" height="592" loading="lazy">
+    <img id="footLogo" alt="" width="900" height="900" loading="lazy">
     <p class="foot__thanks" data-t>Gracias por visitarnos</p>
     <ul class="foot__links" id="footLinks"></ul>
     <p class="foot__note" id="footNote"></p>
