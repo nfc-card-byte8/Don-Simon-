@@ -20,12 +20,14 @@
   const alName = id => { const a = AL.list.find(x => x.id === id); return a ? tr(a.es) : id; };
   const fmt = new Intl.NumberFormat(R.locale || 'es-ES', { style: 'currency', currency: R.currency || 'EUR', minimumFractionDigits: 2 });
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const money = p => (p == null ? tr('Consultar') : fmt.format(p));
   const smooth = () => (reduce ? 'auto' : 'smooth');
 
   const ICONS = {
     coffee: '<path d="M5 9h11v4.5A4.5 4.5 0 0 1 11.5 18h-2A4.5 4.5 0 0 1 5 13.5V9z"/><path d="M16 10.5h1.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M8.5 3.5v2.2M12 3.5v2.2"/><path d="M4 21h13"/>',
     plate: '<path d="M7 3v5a2.5 2.5 0 0 0 5 0V3M9.5 3v18"/><path d="M17.5 21V3c-2 1.4-3 4-3 7 0 1.8 1 3 3 3"/>',
     glass: '<path d="M7 3h10v5a5 5 0 0 1-10 0V3z"/><path d="M12 13v8M8.5 21h7"/><path d="M7 8h10"/>',
+    sandwich: '<path d="M4 10.5a8 6 0 0 1 16 0z"/><path d="M3.5 13.5c1.7 1.4 3.3 1.4 5 0s3.3-1.4 5 0 3.3 1.4 5 0"/><path d="M4.5 16.5h15v.7a2.8 2.8 0 0 1-2.8 2.8H7.3a2.8 2.8 0 0 1-2.8-2.8z"/>',
     empanada: '<g transform="translate(0 2.5)"><path d="M3.5 17.5a8.5 8.5 0 0 1 17 0z"/><path d="M4.64 13.25l1.47.85M7.75 10.14l.85 1.46M12 9v1.7M16.25 10.14l-.85 1.46M19.36 13.25l-1.47.85"/></g>'
   };
 
@@ -97,15 +99,17 @@
   D.categories.forEach((c, n) => {
     const tone = TONES[n % 3];
     const items = h('ul', { class: 'items' });
+    const hasThumbs = c.items.some(x => x.photo);
     c.items.forEach((it, i) => {
       const label = h('span', { class: 'item__name' }, tr(it.name));
       if (it.note) label.append(h('small', { class: 'item__note', text: tr(it.note) }));
       const al = AL.items[it.name];
       if (al === null) label.append(h('small', { class: 'item__al item__al--ask', text: tr('Consulta los alérgenos al personal') }));
       else if (al && al.length) label.append(h('small', { class: 'item__al', text: tr('Contiene') + ': ' + al.map(alName).join(' · ') }));
-      const thumb = it.photo ? h('span', { class: 'item__thumb', 'aria-hidden': 'true' }, img(it.photo, { alt: '' })) : null;
+      const thumb = it.photo ? h('span', { class: 'item__thumb', 'aria-hidden': 'true' }, img(it.photo, { alt: '' }))
+        : hasThumbs ? h('span', { class: 'item__thumb item__thumb--ph', 'aria-hidden': 'true' }, svg(ICONS.glass)) : null;
       const li = h('li', { class: 'item' + (thumb ? ' item--thumb' : ''), 'data-reveal': true, style: `--d:${Math.min(i, 10) * 45}ms` },
-        thumb, label, h('span', { class: 'item__dots', 'aria-hidden': 'true' }), h('span', { class: 'item__price', text: fmt.format(it.price) }));
+        thumb, label, h('span', { class: 'item__dots', 'aria-hidden': 'true' }), h('span', { class: 'item__price', text: money(it.price) }));
       li._label = label; li._al = al;
       items.append(li);
     });
@@ -125,6 +129,7 @@
           c.kicker ? h('p', { class: 'kicker', text: tr(c.kicker) }) : null,
           h('h2', { class: 'cat__title', id: 'h-' + c.id, text: tr(c.title) }),
           h('p', { class: 'cat__count', text: `${n1} ${tr(n1 === 1 ? 'opción' : 'opciones')}` }),
+          c.note ? h('p', { class: 'cat__note', text: tr(c.note) }) : null,
           h('i', { class: 'flag', 'aria-hidden': 'true' }, h('b'), h('b'), h('b'))),
         h('div', { class: 'cat__list' }, items),
         stage));
@@ -135,6 +140,7 @@
 
   /* ---------- Pestañas (barra inferior en móvil, arriba en escritorio) ---------- */
   let activeTab = null;
+  dockTabs.style.setProperty('--n', D.tabs.length);
   D.tabs.forEach(t => {
     dockTabs.append(h('button', { class: 'dock__tab', type: 'button', 'data-tab': t.id, 'aria-pressed': 'false' }, svg(ICONS[t.icon] || ICONS.plate), h('span', { text: tr(t.label) })));
     tabsEl.append(h('button', { class: 'tab', type: 'button', 'data-tab': t.id, 'aria-pressed': 'false', text: tr(t.label) }));
@@ -305,7 +311,7 @@
       body.append(h('section', { class: 'res-group' },
         h('h3', { text: tr(c.title) }),
         hits.map(({ it, i }) => h('button', { class: 'res', type: 'button', onclick: () => jumpToItem(c.id, i) },
-          h('span', { class: 'res__name' }, marked(tr(it.name), term)), h('span', { class: 'res__price', text: fmt.format(it.price) })))));
+          h('span', { class: 'res__name' }, marked(tr(it.name), term)), h('span', { class: 'res__price', text: money(it.price) })))));
     });
     if (!total) body.append(h('p', { class: 'sheet__empty', text: tr('No encontramos nada con ese nombre.') }), h('p', { class: 'sheet__label', text: tr('Prueba con…') }), hintChips());
   }
